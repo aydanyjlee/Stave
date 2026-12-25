@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stave</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Piano sheet reader with one-swipe page turns and Apple Pencil markings that stay put.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stave">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#e8ecea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111513" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<main id="library">
+  <nav id="folders" aria-label="Folders"></nav>
+  <section class="shelf">
+    <header class="shelf-head">
+      <h1 id="shelf-title">All sheets</h1>
+      <div class="head-actions">
+        <button id="select" class="quiet">Select</button>
+        <button id="library-more" class="icon" aria-label="Backup and more" data-icon="more"></button>
+        <button id="add" class="main" data-icon="plus"><span>Add sheets</span></button>
+      </div>
+    </header>
+    <div class="filters">
+      <label class="search" data-icon="search"><input id="search" type="search" placeholder="Search titles" autocomplete="off" aria-label="Search titles"></label>
+      <div id="sort" class="segments" role="group" aria-label="Sort by">
+        <button data-sort="recent">Recent</button><button data-sort="name">Name</button><button data-sort="added">Added</button>
+      </div>
+    </div>
+    <div id="grid"></div>
+    <div id="empty" hidden></div>
+  </section>
+  <div id="select-bar" hidden>
+    <span id="select-count"></span>
+    <button id="select-all">Select all</button>
+    <button id="select-move" data-icon="folder"><span>Move</span></button>
+    <button id="select-delete" class="danger" data-icon="trash"><span>Delete</span></button>
+    <button id="select-done" class="main">Done</button>
+  </div>
+  <input id="pick-files" type="file" accept=".pdf,application/pdf" multiple hidden>
+  <input id="pick-folder" type="file" webkitdirectory multiple hidden>
+  <input id="pick-backup" type="file" accept=".zip,application/zip" hidden>
+</main>
+
+<main id="reader" hidden>
+  <div id="stage"><div class="zoom"><div class="track"></div><div class="fold" hidden></div></div></div>
+  <header id="topbar">
+    <button id="close" data-icon="back"><span>Library</span></button>
+    <h1 id="reader-title"></h1>
+    <span id="page-count" aria-live="polite"></span>
+    <button id="view-options" class="icon" aria-label="Page view" data-icon="view"></button>
+    <button id="export" class="icon" aria-label="Export with markings" data-icon="share"></button>
+  </header>
+  <button id="fit" hidden>Fit page</button>
+  <div id="dock" role="toolbar" aria-label="Pencil tools">
+    <div id="tools" class="group">
+      <button data-tool="pen" aria-label="Pen" data-icon="pen"></button>
+      <button data-tool="hl" aria-label="Highlighter" data-icon="hl"></button>
+      <button data-tool="erase" aria-label="Eraser" data-icon="erase"></button>
+      <button data-tool="note" aria-label="Note names" data-icon="note"></button>
+    </div>
+    <div id="options" class="group"></div>
+    <div class="group">
+      <button id="undo" aria-label="Undo" data-icon="undo"></button>
+      <button id="redo" aria-label="Redo" data-icon="redo"></button>
+    </div>
+  </div>
+  <button id="chip" aria-label="Show tools"></button>
+  <div id="view-panel" class="panel" hidden>
+    <label class="switch"><span>Two pages in landscape</span><input id="two-up" type="checkbox"></label>
+    <label class="switch"><span>Half-page turns<small>Taps turn half, swipes turn a full page</small></span><input id="half-turns" type="checkbox"></label>
+    <label id="jump-row"><span>Go to page <output id="jump-out"></output></span><input id="jump" type="range" min="1" value="1"></label>
+  </div>
+  <div id="letters" class="panel" role="dialog" aria-label="Note name" hidden></div>
+</main>
+
+<div id="install" hidden>
+  <div class="install-card">
+    <img src="icons/icon-192.png" alt="" width="88" height="88">
+    <h1>Put Stave on your Home Screen</h1>
+    <p>Do this before adding any sheets. The Home Screen app keeps its own library, separate from this Safari page.</p>
+    <ol>
+      <li>Tap Safari's <b>Share</b> button.</li>
+      <li>Choose <b>Add to Home Screen</b>. It may be under <b>More</b>.</li>
+      <li>Leave <b>Open as Web App</b> on if you see it, then tap <b>Add</b>.</li>
+      <li>Open <b>Stave</b> from the Home Screen.</li>
+    </ol>
+    <button id="stay" class="quiet">Just look around in Safari</button>
+  </div>
+</div>
+
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

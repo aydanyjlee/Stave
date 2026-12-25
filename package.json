@@ -1,0 +1,26 @@
+{
+  "name": "piano-score-reader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Home Screen sheet music reader for iPad: one-swipe page turns and Apple Pencil markings that stay put.",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "vendor": "node tools/vendor.mjs",
+    "build": "node tools/build-sw.mjs",
+    "test": "node --test \"test/unit/*.test.mjs\"",
+    "test:e2e": "node test/e2e/run.mjs",
+    "test:notes": "node test/lib/note-accuracy.mjs",
+    "test:load": "node test/e2e/load.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "5.3.2",
+    "opentype.js": "2.0.2",
+    "playwright": "1.66.1",
+    "verovio": "6.5.0"
+  }
+}
