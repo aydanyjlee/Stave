@@ -1,8 +1,6 @@
 # Stave
 
-A piano sheet reader for iPad. One swipe turns exactly one page, the Apple Pencil always writes, and markings stay where you put them.
-
-It is a Home Screen web app: no App Store, no Mac, no yearly fee. After the first visit it works without internet. PDFs and markings stay on the iPad; nothing is uploaded.
+Reader for iPad. One swipe one page, w/ Apple Pencil.
 
 ## Install on the iPad
 
